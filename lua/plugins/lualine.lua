@@ -6,6 +6,6 @@ end
 
 lualine.setup({
 	options = {
-		theme = "auto", -- derive colors from the active colorscheme / terminal palette
+		theme = "gruvbox",
 	},
 })
