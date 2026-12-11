@@ -21,6 +21,12 @@ vim.cmd([[
   augroup end
 ]])
 
+-- packer.nvim is unmaintained and still calls vim.tbl_islist, which Neovim 0.13
+-- removed; point it at the replacement, vim.islist
+if vim.tbl_islist == nil then
+	vim.tbl_islist = vim.islist
+end
+
 local status, packer = pcall(require, "packer")
 if not status then
 	return
@@ -32,7 +38,7 @@ return packer.startup(function(use)
 	use("nvim-lua/plenary.nvim") -- lua functions that many plugins use
 
 	--use("bluz71/vim-nightfly-guicolors") -- preferred colorscheme
-	use("ellisonleao/gruvbox.nvim") -- preferred colorscheme (treesitter/lsp aware)
+	use("navarasu/onedark.nvim") -- preferred colorscheme (treesitter/lsp aware)
 	use("christoomey/vim-tmux-navigator") -- tmux & split window navigation
 
 	use("szw/vim-maximizer") -- maximizes and restores current window

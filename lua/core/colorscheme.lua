@@ -1,12 +1,12 @@
--- import gruvbox plugin safely
-local gruvbox_status, gruvbox = pcall(require, "gruvbox")
-if gruvbox_status then
-	gruvbox.setup({
-		contrast = "", -- "hard", "soft" or "" (medium)
+-- One Dark, matched to Ghostty's "Atom One Dark" theme
+local onedark_status, onedark = pcall(require, "onedark")
+if onedark_status then
+	onedark.setup({
+		style = "dark", -- background #282c34, same as Ghostty's config
 	})
 end
 
-local status, _ = pcall(vim.cmd, "colorscheme gruvbox")
+local status, _ = pcall(vim.cmd, "colorscheme onedark")
 
 if not status then
 	print("colorscheme not found")
