@@ -86,3 +86,63 @@ vim.lsp.config("gopls", {
 })
 
 vim.lsp.enable({ "ts_ls", "lua_ls", "pyright", "gopls" })
+
+-- rust: rustaceanvim starts rust-analyzer itself, so rust_analyzer is not enabled above.
+-- It reads this table lazily when a rust buffer opens.
+vim.g.rustaceanvim = {
+	server = {
+		capabilities = capabilities,
+		on_attach = function(client, bufnr)
+			on_attach(client, bufnr)
+
+			local opts = { noremap = true, silent = true, buffer = bufnr }
+			keymap.set("n", "<leader>ca", function()
+				vim.cmd.RustLsp("codeAction") -- code actions incl. grouped rust-analyzer actions
+			end, opts)
+			keymap.set("n", "K", function()
+				vim.cmd.RustLsp({ "hover", "actions" }) -- hover with run/debug/references actions
+			end, opts)
+			keymap.set("n", "<leader>rr", function()
+				vim.cmd.RustLsp("runnables") -- pick a binary/test/example to run
+			end, opts)
+			keymap.set("n", "<leader>rt", function()
+				vim.cmd.RustLsp("testables") -- pick a test to run
+			end, opts)
+			keymap.set("n", "<leader>re", function()
+				vim.cmd.RustLsp("explainError") -- explain the error under cursor
+			end, opts)
+			keymap.set("n", "<leader>rm", function()
+				vim.cmd.RustLsp("expandMacro") -- expand macro under cursor
+			end, opts)
+			keymap.set("n", "<leader>rc", function()
+				vim.cmd.RustLsp("openCargo") -- open Cargo.toml
+			end, opts)
+
+			-- format with rustfmt on save
+			vim.api.nvim_create_autocmd("BufWritePre", {
+				buffer = bufnr,
+				callback = function()
+					vim.lsp.buf.format({ bufnr = bufnr, id = client.id })
+				end,
+			})
+		end,
+		default_settings = {
+			["rust-analyzer"] = {
+				cargo = { allFeatures = true },
+				check = { command = "clippy" }, -- clippy lints on save
+				procMacro = { enable = true },
+				inlayHints = { closureReturnTypeHints = { enable = "with_block" } },
+			},
+		},
+	},
+}
+
+-- show rust-analyzer's inlay hints (types, parameter names)
+vim.api.nvim_create_autocmd("LspAttach", {
+	callback = function(args)
+		local client = vim.lsp.get_client_by_id(args.data.client_id)
+		if client and client.name == "rust-analyzer" then
+			vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+		end
+	end,
+})
