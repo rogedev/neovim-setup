@@ -4,11 +4,8 @@ if not status then
 	return
 end
 
--- get lualine gruvbox theme
-local lualine_gruvbox = require("lualine.themes.gruvbox")
-
 lualine.setup({
 	options = {
-		theme = lualine_gruvbox,
+		theme = "auto", -- derive colors from the active colorscheme / terminal palette
 	},
 })

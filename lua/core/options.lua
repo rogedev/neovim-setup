@@ -21,7 +21,7 @@ opt.smartcase = true
 opt.cursorline = true
 
 -- appearance
-opt.termguicolors = true
+opt.termguicolors = false -- use the terminal (Ghostty) palette so colors always match
 opt.background = "dark"
 opt.signcolumn = "yes"
 
