@@ -84,6 +84,10 @@ return packer.startup(function(use)
 	}) -- enhanced lsp uis
 	use("onsails/lspkind.nvim") -- vs-code like icons for autocompletion
 
+	-- rust
+	use("mrcjkb/rustaceanvim") -- rust-analyzer integration (runnables, macro expansion, hover actions)
+	use({ "saecki/crates.nvim", requires = { "nvim-lua/plenary.nvim" } }) -- Cargo.toml crate versions & features
+
 	-- formatting & linting
 	use("nvimtools/none-ls.nvim") -- configure formatters & linters
 	use("nvimtools/none-ls-extras.nvim") -- extra none-ls sources
